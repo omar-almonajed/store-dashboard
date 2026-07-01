@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Reservation;
+
+class ReservationController extends Controller
+{
+    /**
+     * عرض كل الحجوزات الخاصة بالمستخدم الحالي.
+     */
+    public function index()
+    {
+        $reservations = auth()->user()
+            ->reservations()
+            ->with('dish')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('reservations.index', compact('reservations'));
+    }
+
+    /**
+     * عرض نموذج تعديل حجز محدد.
+     *
+     * @param Reservation $reservation
+     */
+    public function edit(Reservation $reservation)
+    {
+        $this->authorize('update', $reservation);
+
+        return view('reservations.edit', compact('reservation'));
+    }
+
+    /**
+     * تحديث بيانات الحجز بعد التعديل.
+     *
+     * @param Request $request
+     * @param Reservation $reservation
+     */
+    public function update(Request $request, Reservation $reservation)
+    {
+        $this->authorize('update', $reservation);
+
+        $request->validate([
+            'quantity' => 'required|integer|min:1',
+        ]);
+
+        $reservation->quantity = $request->quantity;
+        $reservation->save();
+
+        return redirect()
+            ->route('reservations.index')
+            ->with('success', 'تم تحديث الحجز بنجاح.');
+    }
+
+    /**
+     * حذف الحجز.
+     *
+     * @param Reservation $reservation
+     */
+    public function destroy(Reservation $reservation)
+    {
+        $this->authorize('delete', $reservation);
+
+        $reservation->delete();
+
+        return redirect()
+            ->route('reservations.index')
+            ->with('success', 'تم حذف الحجز بنجاح.');
+    }
+}

@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --bg: #f4efe8;
+    --surface: rgba(255, 255, 255, 0.86);
+    --surface-strong: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #0f766e;
+    --primary-strong: #115e59;
+    --accent: #f59e0b;
+    --border: rgba(15, 118, 110, 0.12);
+    --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 28%),
+        radial-gradient(circle at left center, rgba(15, 118, 110, 0.12), transparent 26%),
+        linear-gradient(180deg, #fffaf3 0%, var(--bg) 100%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18), transparent 70%);
+    opacity: 0.22;
+}
+
+@layer components {
+    .site-shell {
+        @apply min-h-screen flex flex-col;
+        position: relative;
+        z-index: 0;
+    }
+
+    .site-nav {
+        background: linear-gradient(135deg, rgba(15, 118, 110, 0.96), rgba(6, 95, 70, 0.96));
+        box-shadow: 0 18px 40px rgba(15, 118, 110, 0.18);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(14px);
+    }
+
+    .site-brand {
+        @apply text-white font-extrabold tracking-wide transition duration-300;
+        letter-spacing: 0.02em;
+    }
+
+    .site-link {
+        @apply text-white/90 font-semibold transition duration-300;
+    }
+
+    .site-link:hover {
+        color: #fff6cf;
+        transform: translateY(-1px);
+    }
+
+    .page-wrap {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .page-card {
+        @apply rounded-3xl border border-white/70 bg-white/85 shadow-xl backdrop-blur;
+        box-shadow: var(--shadow);
+    }
+
+    .page-hero {
+        @apply overflow-hidden rounded-3xl border border-white/70 bg-white/80 px-6 py-8 sm:px-8;
+        box-shadow: var(--shadow);
+        position: relative;
+    }
+
+    .page-hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -80px -80px auto;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 68%);
+        pointer-events: none;
+    }
+
+    .page-title {
+        @apply text-3xl sm:text-4xl font-black text-slate-800;
+    }
+
+    .page-subtitle {
+        @apply mt-3 max-w-2xl text-sm sm:text-base text-slate-600 leading-7;
+    }
+
+    .filter-bar {
+        @apply mb-8 flex flex-col gap-4 rounded-2xl border border-emerald-100 bg-emerald-50/80 p-4 sm:flex-row sm:items-center sm:justify-between;
+    }
+
+    .filter-label {
+        @apply text-sm font-bold text-emerald-900;
+    }
+
+    .filter-select {
+        @apply w-full rounded-xl border border-emerald-200 bg-white px-4 py-2 text-sm text-slate-700 shadow-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 sm:w-72;
+    }
+
+    .dish-grid {
+        @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+    }
+
+    .dish-card {
+        @apply overflow-hidden rounded-2xl border border-white/80 bg-white shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl;
+        box-shadow: var(--shadow);
+    }
+
+    .dish-thumb {
+        @apply h-52 w-full object-cover;
+    }
+
+    .dish-body {
+        @apply p-5;
+    }
+
+    .dish-name {
+        @apply text-lg font-extrabold text-slate-800;
+    }
+
+    .dish-text {
+        @apply mt-2 text-sm leading-6 text-slate-600;
+    }
+
+    .price-pill {
+        @apply inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-sm font-bold text-emerald-700;
+    }
+
+    .action-link {
+        @apply text-sm font-semibold text-teal-700 transition hover:text-teal-900 hover:underline;
+    }
+
+    .pagination-wrap {
+        @apply mt-8 overflow-hidden rounded-2xl border border-white/70 bg-white/80 p-3 shadow-lg;
+    }
+
+    .site-footer {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(244, 239, 232, 0.95));
+        border-top: 1px solid rgba(15, 118, 110, 0.12);
+        backdrop-filter: blur(12px);
+    }
+}
