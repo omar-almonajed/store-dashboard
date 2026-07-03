@@ -138,3 +138,43 @@ php artisan test
 ## ترخيص
 
 هذا المشروع مبني على Laravel ومخصص للاستخدام والتطوير الداخلي أو التعليمي بحسب حاجة صاحب المشروع.
+
+## نشر على Vercel
+
+يمكن نشر التطبيق على Vercel بطريقتين؛ هنا الإعداد الموصى به لتشغيل تطبيق Laravel كامل على Vercel باستخدام حزمة `@vercel/php`:
+
+
+```bash
+composer install --no-dev --optimize-autoloader && npm ci && npm run build
+```
+
+
+
+   - `APP_KEY` (يمكن توليده محليًا ثم نسخه)
+   - `APP_ENV=production`
+   - `APP_URL` (رابط الموقع على Vercel)
+   - `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (أو استخدم خدمة DB خارجية)
+   - إعدادات البريد `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME`
+
+   - لا تُشغّل الميجريشنات مباشرة على Vercel كجزء من عملية البناء؛ نفّذها على قاعدة البيانات الخارجية من بيئة محلية أو CI/CD منفصل.
+   - أنشئ `storage` link إن احتجت إلى الوصول للملفات:
+
+```bash
+php artisan storage:link
+```
+
+   (على Vercel عادة ستستخدم خدمة تخزين سحابي مثل S3 بدل الربط المحلي.)
+
+بعد رفع التغييرات إلى GitHub وربط المشروع مع Vercel، شغّل نشرًا يدويًا من لوحة Vercel أو انتظر النشر التلقائي من الـ push.
+
+## إعداد GitHub Actions للنشر التلقائي
+
+للنشر التلقائي عند كل دفع إلى `main`/`master`، أضفت Workflow جاهز في `.github/workflows/deploy-vercel.yml`.
+
+قبل أن يعمل الـ workflow، أضف هذه الأسرار في إعدادات المستودع (Settings → Secrets → Actions):
+
+- `VERCEL_TOKEN` — توكن حساب Vercel
+- `VERCEL_ORG_ID` — معرف المنظمة على Vercel
+- `VERCEL_PROJECT_ID` — معرف المشروع على Vercel
+
+اختياريًا، لإجراء الميجريشنات تلقائيًا بعد النشر، أضف أيضًا: `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, و`APP_KEY`. راجع الملف `.github/workflows/deploy-vercel.yml` للتفاصيل.

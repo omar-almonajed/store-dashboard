@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "composer.json", "use": "@vercel/php" },
+    { "src": "public/**", "use": "@vercel/static" }
+  ],
+  "outputDirectory": "public",
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "public/index.php" }
+  ]
+}
