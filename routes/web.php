@@ -1,8 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DishController;
 use App\Http\Controllers\ReservationController;
@@ -44,21 +42,6 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update'); // تحديث بيانات الملف
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy'); // حذف الحساب
     Route::post('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
-
-    // التحقق من البريد الإلكتروني
-    Route::get('/email/verify', function () {
-        return view('auth.verify-email');
-    })->name('verification.notice');
-
-    Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
-        $request->fulfill();
-        return redirect('/dashboard');
-    })->middleware(['signed', 'auth'])->name('verification.verify');
-
-    Route::post('/email/verification-notification', function (Request $request) {
-        $request->user()->sendEmailVerificationNotification();
-        return back()->with('message', 'تم إرسال رابط التحقق!');
-    })->middleware('auth')->name('verification.send');
 
     // إدارة الحجوزات
     Route::resource('reservations', ReservationController::class);
